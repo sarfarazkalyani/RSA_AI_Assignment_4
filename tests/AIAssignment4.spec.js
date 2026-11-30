@@ -11,8 +11,9 @@ test("Sign in, book event ticket, confirm and cancel the booking", async ({ page
   const eventCard = page.getByTestId("event-card").filter({ hasText: "Hollywood Monsoon Night — Los Angeles" });
   await eventCard.getByRole("link", { name: "Book Now" }).click();
   await expect(page.locator("#ticket-count")).toHaveText("1");
-  await page.getByRole("button", { name: "+" }).click();
-  await page.getByRole("button", { name: "+" }).click();
+  for (let i = 0; i < 2; i++) {
+    await page.getByRole("button", { name: "+" }).click();
+  }
   await expect(page.locator("#ticket-count")).toHaveText("3");
   await page.getByLabel("Full Name").fill("Alex Melon");
   await page.getByLabel("Email").fill("alex.melon@example.com");
