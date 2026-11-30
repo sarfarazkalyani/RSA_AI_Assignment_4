@@ -8,17 +8,17 @@ c3f3bef Set up Playwright project configuration
 ========================================================================================
 Part A — Conflict 1 — Same line edited on both branches
 
-I ran git pull --no-rebase . practice/teammate from main. 
-Git reported a content conflict in tests/AIAssignment4.spec.js 
+I ran git pull --no-rebase . practice/teammate from main.
+Git reported a content conflict in tests/AIAssignment4.spec.js
 because both branches changed the test title on the same line.
 
-I resolved the conflict in VS Code by writing a single new title, 
+I resolved the conflict in VS Code by writing a single new title,
 “Sign in, book event ticket, confirm and cancel the booking.”
-I chose it because it describes the full flow, including the 
+I chose it because it describes the full flow, including the
 booking confirmation that the test checks before cancellation.
 ========================================================================================
 Verification - Test result passed
-PS C:\Projects\RSA Assignments\AIAssignment_4> npx playwright test --headed            
+PS C:\Projects\RSA Assignments\AIAssignment_4> npx playwright test --headed
 npm notice run aiassignment_4@1.0.0 npx
 npm notice run ^"playwright^" test --headed
 
@@ -40,36 +40,36 @@ Part A — Conflict 2 — File modified on one branch and deleted on the other
 PS C:\Projects\RSA Assignments\AIAssignment_4> git pull --no-rebase . practice/delete-test
 From .
  * branch            practice/delete-test -> FETCH_HEAD
-CONFLICT (modify/delete): tests/AIAssignment4.spec.js deleted in b185f65280012edaf9a0513423e1695d8915979d 
+CONFLICT (modify/delete): tests/AIAssignment4.spec.js deleted in b185f65280012edaf9a0513423e1695d8915979d
 and modified in HEAD.  Version HEAD of tests/AIAssignment4.spec.js left in tree.
 Automatic merge failed; fix conflicts and then commit the result.
 
 
-I pulled practice/delete-test into main. Git reported a modify/delete conflict 
-because practice/delete-test deleted tests/AIAssignment4.spec.js while main added 
+I pulled practice/delete-test into main. Git reported a modify/delete conflict
+because practice/delete-test deleted tests/AIAssignment4.spec.js while main added
 a booking reference check to it.
-I chose Keep Our Version in VS Code to preserve the booking test and its new assertion. 
+I chose Keep Our Version in VS Code to preserve the booking test and its new assertion.
 I reran the Playwright test and it passed. I then completed the merge in the terminal.
 
 Merge commit — f6e951b
 
 ========================================================================================
 Part A — Conflict 3 — Overlapping edits in the ticket-count block
-I ran git pull --no-rebase . practice/ticket-count from main. 
-Git reported a content conflict in tests/AIAssignment4.spec.js. On main, 
-I added a check for 2 tickets between the two + clicks. On practice/ticket-count, 
+I ran git pull --no-rebase . practice/ticket-count from main.
+Git reported a content conflict in tests/AIAssignment4.spec.js. On main,
+I added a check for 2 tickets between the two + clicks. On practice/ticket-count,
 I replaced the two clicks with a loop.
 
-I kept the main version because it verifies the count at each step: 1 before either click, 
-2 after the first click, and 3 after the second. I reran the Playwright test after resolving 
+I kept the main version because it verifies the count at each step: 1 before either click,
+2 after the first click, and 3 after the second. I reran the Playwright test after resolving
 the conflict, and it passed.
 
 Merge commit — ad4b116 (Resolve ticket count conflict by keeping the intermediate check)
 
 ========================================================================================
 Part A — Cherry-pick
-On practice/cherry-pick, I ran git cherry-pick 815defb to bring over the assertion that 
-the ticket count starts at 1. Git created commit f359a93 and reported one insertion. 
+On practice/cherry-pick, I ran git cherry-pick 815defb to bring over the assertion that
+the ticket count starts at 1. Git created commit f359a93 and reported one insertion.
 The booking test passed after the cherry-pick.
 
 ========================================================================================
@@ -102,28 +102,28 @@ Part B — Git MCP setup
 I configured GitHub Copilot in VS Code to use @cyanheads/git-mcp-server with the server ID localGit.
 Setup check — Read repository status
 Instruction I gave Copilot
-Use the localGit MCP server to check the Git status of my open AIAssignment_4 repository. 
-Tell me the current branch and whether there are any untracked files. 
+Use the localGit MCP server to check the Git status of my open AIAssignment_4 repository.
+Tell me the current branch and whether there are any untracked files.
 Use the MCP tool only and make no changes.
 
-Observed action and result — 
-The tool trace showed Git Status — localGit (MCP Server). 
-Copilot reported that the active branch was practice/cherry-pick and 
+Observed action and result —
+The tool trace showed Git Status — localGit (MCP Server).
+Copilot reported that the active branch was practice/cherry-pick and
 that .github/ and assignment-notes.md were untracked.
 
 Prepare a separate repository for Part B
 Instruction I gave Copilot
-Create a sibling folder named AIAssignment_4_MCP and initialize an empty Git repository there using localGit. 
-Keep my original AIAssignment_4 repo as it is. Stop after initialization and show me which MCP tool you used. 
+Create a sibling folder named AIAssignment_4_MCP and initialize an empty Git repository there using localGit.
+Keep my original AIAssignment_4 repo as it is. Stop after initialization and show me which MCP tool you used.
 If the tool is unavailable, tell me.
 
-Reported action and result — Copilot reported using localGit-git_init to initialize an empty repository 
+Reported action and result — Copilot reported using localGit-git_init to initialize an empty repository
 on main in AIAssignment_4_MCP. This gives Part B its own commit history.
 
 ========================================================================================
 Part B — Commit 1 — Playwright project setup
 Instruction I gave Copilot
-Copy only .gitignore, package.json, package-lock.json, and playwright.config.js from AIAssignment_4 into AIAssignment_4_MCP. 
+Copy only .gitignore, package.json, package-lock.json, and playwright.config.js from AIAssignment_4 into AIAssignment_4_MCP.
 In the new repo, use localGit MCP tools to stage and commit only those four files with the message “Set up Playwright project configuration.” Stop after the commit and report the commit hash.
 
 Observed actions — Copilot used PowerShell to copy the four files. The tool trace showed Git Add and Git Commit under localGit (MCP Server).
@@ -137,13 +137,13 @@ Commit — 0ba7676 (Set up Playwright project configuration)
 Part B — Commit 2 — Add the booking test
 Instruction I gave Copilot
 Use localGit to retrieve tests/AIAssignment4.spec.js from commit 245f5b2 in the original AIAssignment_4 repo.
-Copy that version into AIAssignment_4_MCP. Verify that the login reads from environment variables. 
-Then use localGit to stage and commit only that file in AIAssignment_4_MCP with the message 
-“Add end-to-end test for booking and cancellation.” Stop after the commit and report the MCP 
+Copy that version into AIAssignment_4_MCP. Verify that the login reads from environment variables.
+Then use localGit to stage and commit only that file in AIAssignment_4_MCP with the message
+“Add end-to-end test for booking and cancellation.” Stop after the commit and report the MCP
 tools you used and the new commit hash.
 
-Reported actions and result — Copilot used git_show through localGit to retrieve the test from 245f5b2. 
-It copied the test, checked that the login reads from environment variables, and used git_add and 
+Reported actions and result — Copilot used git_show through localGit to retrieve the test from 245f5b2.
+It copied the test, checked that the login reads from environment variables, and used git_add and
 git_commit through localGit to commit only the test file.
 
 Commit — 4b69d66 (Add end-to-end test for booking and cancellation)
@@ -152,14 +152,14 @@ Commit — 4b69d66 (Add end-to-end test for booking and cancellation)
 
 Part B — Commit 3 — Verify the default ticket count
 Instruction I gave Copilot
-In AIAssignment_4_MCP, update tests/AIAssignment4.spec.js to verify that the ticket count is 1 
-before the first + click. Keep the two clicks and the existing check for 3 tickets. 
+In AIAssignment_4_MCP, update tests/AIAssignment4.spec.js to verify that the ticket count is 1
+before the first + click. Keep the two clicks and the existing check for 3 tickets.
 Use localGit to review the diff, then stage and commit only that test file with the message
  “Verify the default ticket count is one.” Stop after the commit and report the MCP tools
   you used and the new commit hash.
 
-Reported actions and result — Copilot added one assertion before the first click. 
-It reported using git_diff, git_add, and git_commit through localGit to review and 
+Reported actions and result — Copilot added one assertion before the first click.
+It reported using git_diff, git_add, and git_commit through localGit to review and
 commit only the test file.
 
 Commit — f0eb4f0 (Verify the default ticket count is one)
@@ -170,16 +170,16 @@ Part B — Conflict 1 — Teammate branch setup
 Instruction I gave Copilot
 In AIAssignment_4_MCP, use localGit to create and switch to practice/teammate from main.
  In tests/AIAssignment4.spec.js, change only the test title to “User can sign in, book event tickets,
-  and cancel the booking”. Use localGit to review the diff, stage only the test file, and commit 
+  and cancel the booking”. Use localGit to review the diff, stage only the test file, and commit
   it with the message “Clarify the booking test title”. Stop on practice/teammate after the commit.
    Report the MCP tool calls and commit hash.
 
-Actions — The trace showed Git Checkout — localGit (MCP Server) and a one-line 
-edit to the test file. Copilot reported using git_status, git_checkout, git_diff, git_add, 
+Actions — The trace showed Git Checkout — localGit (MCP Server) and a one-line
+edit to the test file. Copilot reported using git_status, git_checkout, git_diff, git_add,
 and git_commit through localGit.
 
-Result — Copilot reported that it committed only the test file and left the repo on 
-practice/teammate with a clean working tree. The merge conflict will be triggered 
+Result — Copilot reported that it committed only the test file and left the repo on
+practice/teammate with a clean working tree. The merge conflict will be triggered
 after the competing edit on main.
 
 Commit — 76b5d0f (Clarify the booking test title)
@@ -188,12 +188,12 @@ Commit — 76b5d0f (Clarify the booking test title)
 
 Part B — Conflict 1 — Competing title change on main
 Instruction I gave Copilot
-In AIAssignment_4_MCP, use localGit to switch to main. Change only the title in tests/AIAssignment4.spec.js 
+In AIAssignment_4_MCP, use localGit to switch to main. Change only the title in tests/AIAssignment4.spec.js
 to “Verify a confirmed event booking before canceling it”. Use localGit to review the diff, stage only the test file,
- and commit it with the message “Emphasize booking verification in the test title”. Stop on main before pulling 
+ and commit it with the message “Emphasize booking verification in the test title”. Stop on main before pulling
  or merging. Report the MCP tool calls and commit hash.
 
-Actions and result — The trace showed a one-line edit to the test file. Copilot reported using git_checkout, 
+Actions and result — The trace showed a one-line edit to the test file. Copilot reported using git_checkout,
 git_diff, git_add, and git_commit through localGit. It committed only the test file and stopped on main before
  pulling or merging.
 
@@ -211,14 +211,14 @@ Actions — Copilot reported using git_status through localGit to confirm the wo
  The trace showed that Git Pull failed. Copilot reported that no origin remote was configured, so it used Git
   Merge through localGit to merge practice/teammate into main.
 
-Result — The MCP merge response showed conflicts: true and listed tests/AIAssignment4.spec.js as 
+Result — The MCP merge response showed conflicts: true and listed tests/AIAssignment4.spec.js as
 the only conflicted file. Copilot stopped with the conflict unresolved.
 
 ========================================================================================
 
 Part B — Conflict 1 — Resolve the test title conflict
 Instruction I gave Copilot
-In AIAssignment_4_MCP, resolve the in-progress merge conflict in tests/AIAssignment4.spec.js by 
+In AIAssignment_4_MCP, resolve the in-progress merge conflict in tests/AIAssignment4.spec.js by
 setting the test title to “Sign in, book event ticket, confirm and cancel the booking”. Keep the
  rest of the test intact. Use localGit for all Git actions. Review the resolution, stage only the
   test file, and finish the merge with the message “Resolve test title conflict with a full booking
@@ -229,7 +229,7 @@ Actions — The trace showed Copilot editing the test file and checking Git stat
  Copilot reported using git_diff, git_add, and git_commit through localGit to review, stage, and commit the resolution.
 
 Result — Copilot kept the same title I chose in Part A because it describes the full flow,
- including booking confirmation before cancellation. It reported that the merge was complete 
+ including booking confirmation before cancellation. It reported that the merge was complete
  and main had a clean working tree with no remaining conflicts.
 
 Merge commit — 6c3632c
