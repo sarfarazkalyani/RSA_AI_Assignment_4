@@ -20,6 +20,7 @@ test("Sign in, book event ticket, confirm and cancel the booking", async ({ page
   await page.getByRole("button", { name: "Confirm Booking" }).click();
   await expect(page.getByRole("heading", { name: "Booking Confirmed" })).toBeVisible();
   const bookingReference = await page.locator(".booking-ref").innerText();
+  expect(bookingReference.trim().length).toBeGreaterThan(0);
   await page.getByRole("button", { name: "View My Bookings" }).click();
   const bookingCard = page.getByTestId("booking-card").filter({ hasText: bookingReference })
   await expect(bookingCard.getByText("confirmed", { exact: true })).toBeVisible();
