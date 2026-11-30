@@ -1,4 +1,4 @@
-# Assignment 4 Hard — Git and Git MCP
+# Assignment 4 — Git and Git MCP
 
 This assignment uses a Playwright JavaScript test as the basis for practicing Git workflows. The test signs in to EventHub, books event tickets, verifies the booking, and cancels it.
 
