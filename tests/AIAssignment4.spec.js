@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("Login, create, verify and delete booking of an Event", async ({ page }) => {
+test("User can sign in, book event tickets, and cancel the booking", async ({ page }) => {
   await page.goto("/login");
   await page.getByLabel("Email").fill(process.env.EVENTHUB_EMAIL);
   await page.getByLabel("Password").fill(process.env.EVENTHUB_PASSWORD);
