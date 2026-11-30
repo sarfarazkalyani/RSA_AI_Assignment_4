@@ -10,6 +10,7 @@ test("Login, create, verify and delete booking of an Event", async ({ page }) =>
   await expect(page).toHaveURL("/events");
   const eventCard = page.getByTestId("event-card").filter({ hasText: "Hollywood Monsoon Night — Los Angeles" });
   await eventCard.getByRole("link", { name: "Book Now" }).click();
+  await expect(page.locator("#ticket-count")).toHaveText("1");
   await page.getByRole("button", { name: "+" }).click();
   await page.getByRole("button", { name: "+" }).click();
   await expect(page.locator("#ticket-count")).toHaveText("3");
