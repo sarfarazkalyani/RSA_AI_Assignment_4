@@ -4,7 +4,6 @@ PS C:\Projects\RSA Assignments\AIAssignment_4> git log --oneline
 815defb (HEAD -> main) Verify the default ticket count is one
 245f5b2 Add end-to-end test for booking and cancellation
 c3f3bef Set up Playwright project configuration
-
 ========================================================================================
 Part A — Conflict 1 — Same line edited on both branches
 
@@ -32,9 +31,7 @@ To open last HTML report run:
 Verification - Merge commit hash
 PS C:\Projects\RSA Assignments\AIAssignment_4> git log -1 --oneline
 920d767 (HEAD -> main) Resolved test title conflict with a full booking flow description
-
 ========================================================================================
-
 Part A — Conflict 2 — File modified on one branch and deleted on the other
 
 PS C:\Projects\RSA Assignments\AIAssignment_4> git pull --no-rebase . practice/delete-test
@@ -44,34 +41,28 @@ CONFLICT (modify/delete): tests/AIAssignment4.spec.js deleted in b185f65280012ed
 and modified in HEAD.  Version HEAD of tests/AIAssignment4.spec.js left in tree.
 Automatic merge failed; fix conflicts and then commit the result.
 
-
 I pulled practice/delete-test into main. Git reported a modify/delete conflict
 because practice/delete-test deleted tests/AIAssignment4.spec.js while main added
 a booking reference check to it.
 I chose Keep Our Version in VS Code to preserve the booking test and its new assertion.
 I reran the Playwright test and it passed. I then completed the merge in the terminal.
-
 Merge commit — f6e951b
-
 ========================================================================================
 Part A — Conflict 3 — Overlapping edits in the ticket-count block
 I ran git pull --no-rebase . practice/ticket-count from main.
 Git reported a content conflict in tests/AIAssignment4.spec.js. On main,
 I added a check for 2 tickets between the two + clicks. On practice/ticket-count,
 I replaced the two clicks with a loop.
-
 I kept the main version because it verifies the count at each step: 1 before either click,
 2 after the first click, and 3 after the second. I reran the Playwright test after resolving
 the conflict, and it passed.
 
 Merge commit — ad4b116 (Resolve ticket count conflict by keeping the intermediate check)
-
 ========================================================================================
 Part A — Cherry-pick
 On practice/cherry-pick, I ran git cherry-pick 815defb to bring over the assertion that
 the ticket count starts at 1. Git created commit f359a93 and reported one insertion.
 The booking test passed after the cherry-pick.
-
 ========================================================================================
 Part A — Final Git history
 I ran git --no-pager log --graph --oneline main practice/cherry-pick in AIAssignment_4.
@@ -96,7 +87,6 @@ I ran git --no-pager log --graph --oneline main practice/cherry-pick in AIAssign
 |/
 * 245f5b2 Add end-to-end test for booking and cancellation
 * c3f3bef Set up Playwright project configuration
-
 ===========================================================================================
 Part B — Git MCP setup
 I configured GitHub Copilot in VS Code to use @cyanheads/git-mcp-server with the server ID localGit.
@@ -119,7 +109,6 @@ If the tool is unavailable, tell me.
 
 Reported action and result — Copilot reported using localGit-git_init to initialize an empty repository
 on main in AIAssignment_4_MCP. This gives Part B its own commit history.
-
 ========================================================================================
 Part B — Commit 1 — Playwright project setup
 Instruction I gave Copilot
@@ -131,7 +120,6 @@ Observed actions — Copilot used PowerShell to copy the four files. The tool tr
 Result — Copilot reported that it committed only the four requested files in AIAssignment_4_MCP.
 
 Commit — 0ba7676 (Set up Playwright project configuration)
-
 ========================================================================================
 
 Part B — Commit 2 — Add the booking test
@@ -147,7 +135,6 @@ It copied the test, checked that the login reads from environment variables, and
 git_commit through localGit to commit only the test file.
 
 Commit — 4b69d66 (Add end-to-end test for booking and cancellation)
-
 ========================================================================================
 
 Part B — Commit 3 — Verify the default ticket count
@@ -163,7 +150,6 @@ It reported using git_diff, git_add, and git_commit through localGit to review a
 commit only the test file.
 
 Commit — f0eb4f0 (Verify the default ticket count is one)
-
 ========================================================================================
 
 Part B — Conflict 1 — Teammate branch setup
@@ -183,7 +169,6 @@ practice/teammate with a clean working tree. The merge conflict will be triggere
 after the competing edit on main.
 
 Commit — 76b5d0f (Clarify the booking test title)
-
 ========================================================================================
 
 Part B — Conflict 1 — Competing title change on main
@@ -198,7 +183,6 @@ git_diff, git_add, and git_commit through localGit. It committed only the test f
  pulling or merging.
 
 Commit — e3c9685 (Emphasize booking verification in the test title)
-
 ========================================================================================
 
 Part B — Conflict 1 — Trigger the merge conflict
@@ -213,7 +197,6 @@ Actions — Copilot reported using git_status through localGit to confirm the wo
 
 Result — The MCP merge response showed conflicts: true and listed tests/AIAssignment4.spec.js as
 the only conflicted file. Copilot stopped with the conflict unresolved.
-
 ========================================================================================
 
 Part B — Conflict 1 — Resolve the test title conflict
@@ -233,9 +216,7 @@ Result — Copilot kept the same title I chose in Part A because it describes th
  and main had a clean working tree with no remaining conflicts.
 
 Merge commit — 6c3632c
-
 Playwright verification — Copilot’s test environment lacked the login variables, so I ran the booking test from my PowerShell session in AIAssignment_4_MCP after installing the project dependencies with npm ci. The test passed. Copilot performed the Git actions through localGit.
-
 ========================================================================================
 
 Part B — Conflict 2 — Teammate branch setup
@@ -251,7 +232,6 @@ Commit — 6b57443 (Remove the booking test)
 Verification instruction — I asked Copilot to inspect commit 6b57443 through localGit and verify that tests/AIAssignment4.spec.js was deleted.
 
 Actions and result — Copilot used localGit-git_show to inspect the commit. The diff contained deleted file mode 100644, confirming that the commit removed the file. Copilot also reported that localGit-git_status showed a clean working tree on practice/delete-test. This check made no changes.
-
 ========================================================================================
 Part B — Conflict 2 — Competing edit on main
 Instruction I gave Copilot
@@ -260,7 +240,6 @@ In AIAssignment_4_MCP, use localGit to switch to main. In tests/AIAssignment4.sp
 Actions and result — The trace showed a one-line addition to the test file. Copilot reported using git_checkout, git_diff, git_add, and git_commit through localGit. It committed only the test file and stopped on main before merging.
 
 Commit — b69bf15 (Verify the booking reference is present)
-
 ========================================================================================
 Part B — Conflict 2 — Trigger the modify/delete conflict
 Instruction I gave Copilot
@@ -282,8 +261,7 @@ Result — I chose to keep the main version to preserve the booking test and its
 Merge commit — 643e14b (Resolve modify/delete conflict by keeping the booking test)
 
 Playwright verification — I ran npx playwright test tests/AIAssignment4.spec.js in AIAssignment_4_MCP after Copilot completed merge 643e14b. The booking test passed with the booking reference assertion in place.
-
-========================================================================================
+=======================================================================================
 
 Part B — Conflict 3 — Teammate branch setup
 Instruction I gave Copilot
@@ -355,10 +333,12 @@ f0eb4f0 Verify the default ticket count is one.
 
 Merge verification — localGit-git_show confirmed that each conflict-resolution commit has two parents.
 Conflict                Merge Commit        Parents
-Test title              6c3632c         	e3c9685, 76b5d0f
+Test title              6c3632c           e3c9685, 76b5d0f
 Modify/delete           643e14b             b69bf15, 6b57443
 Ticket-count block      e8bebf7             f5e1d7a, 54d7721
 
 Cherry-pick verification — practice/cherry-pick ended at 03b4903, directly after 4b69d66. The cherry-pick brought over the 1-ticket assertion from f0eb4f0, and main remained at e8bebf7.
 
 Final status — localGit-git_status reported a clean working tree on practice/cherry-pick, with no conflicts or Git operation in progress. The verification was read-only.
+========================================================================================
+
