@@ -12,6 +12,7 @@ test("Sign in, book event ticket, confirm and cancel the booking", async ({ page
   await eventCard.getByRole("link", { name: "Book Now" }).click();
   await expect(page.locator("#ticket-count")).toHaveText("1");
   await page.getByRole("button", { name: "+" }).click();
+  await expect(page.locator("#ticket-count")).toHaveText("2");
   await page.getByRole("button", { name: "+" }).click();
   await expect(page.locator("#ticket-count")).toHaveText("3");
   await page.getByLabel("Full Name").fill("Alex Melon");
